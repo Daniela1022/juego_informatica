@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Informática Pro</title>
+    <style>
+        /* VARIABLES DE DISEÑO (Temática Tech/Cyberpunk) */
+        :root {
+            --bg-principal: #0a0f1d;
+            --bg-tarjeta: #121829;
+            --neon-azul: #00f0ff;
+            --neon-morado: #7000ff;
+            --texto: #ffffff;
+            --texto-secundario: #8a99ad;
+            --correcto: #39ff14;
+            --incorrecto: #ff3131;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor-juego {
+            background-color: var(--bg-tarjeta);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--neon-azul);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        p {
+            color: var(--texto-secundario);
+            margin-bottom: 30px;
+        }
+
+        /* PANTALLAS (Ocultas por defecto) */
+        .pantalla {
+            display: none;
+        }
+
+        .activa {
+            display: block;
+        }
+
+        /* BOTONES */
+        .btn {
+            background: linear-gradient(45deg, var(--neon-morado), var(--neon-azul));
+            color: var(--texto);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* BOTONES DE OPCIONES DE RESPUESTA */
+        .btn-opcion {
+            background: #1e2640;
+            color: var(--texto);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            padding: 15px;
+            font-size: 0.95rem;
+        }
+
+        .btn-opcion:hover {
+            background: #253054;
+            border-color: var(--neon-azul);
+        }
+
+        /* INDICADORES DE CABECERA EN JUEGO */
+        .cabecera-juego {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--neon-azul);
+            font-weight: bold;
+        }
+
+        /* BARRA DE PROGRESO */
+        .contenedor-progreso {
+            background-color: #1e2640;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .barra-progreso {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-azul), var(--neon-morado));
+            transition: width 0.3s ease;
+        }
+
+        .pregunta-texto {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* RETROALIMENTACIÓN */
+        .feedback {
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: none;
+        }
